@@ -439,6 +439,13 @@
     font-weight: 400;
   }
 
+  /* thumbPosition als zweite Zeile unter thumbStyle; der Seitenschalter
+     schreibt den Wert mit. */
+  .card--tinted .card__head h3 .opt-line {
+    display: inline-block;
+    margin-top: 4px;
+  }
+
   /* Der Beschreibungstext darf etwas zuruecktreten, aber lesbar bleiben --
      deshalb Deckkraft statt einer zweiten Farbe, die zum Grund passen muss. */
   .card--tinted .card__head p { opacity: 0.82; }
@@ -906,7 +913,7 @@
 <div class="grid" id="thumb-grid">
   <div class="card card--tinted">
     <div class="card__head">
-      <h3><code><span class="opt-name">thumbStyle:</span> 'bar'</code></h3>
+      <h3><code><span class="opt-name">thumbStyle:</span> 'bar'</code><br><code class="opt-line"><span class="opt-name">thumbPosition:</span> <span class="opt-side">'end'</span></code></h3>
       <p>A strip at the edge of the field. The default.</p>
       <div class="side-switch" role="group" aria-label="Thumb position for bar">
         <button type="button" data-side="start" aria-pressed="false">Start</button>
@@ -919,7 +926,7 @@
   </div>
   <div class="card card--tinted">
     <div class="card__head">
-      <h3><code><span class="opt-name">thumbStyle:</span> 'circle'</code></h3>
+      <h3><code><span class="opt-name">thumbStyle:</span> 'circle'</code><br><code class="opt-line"><span class="opt-name">thumbPosition:</span> <span class="opt-side">'end'</span></code></h3>
       <p>A round swatch inside the field.</p>
       <div class="side-switch" role="group" aria-label="Thumb position for circle">
         <button type="button" data-side="start" aria-pressed="false">Start</button>
@@ -932,7 +939,7 @@
   </div>
   <div class="card card--tinted">
     <div class="card__head">
-      <h3><code><span class="opt-name">thumbStyle:</span> 'square'</code></h3>
+      <h3><code><span class="opt-name">thumbStyle:</span> 'square'</code><br><code class="opt-line"><span class="opt-name">thumbPosition:</span> <span class="opt-side">'end'</span></code></h3>
       <p>A square swatch inside the field.</p>
       <div class="side-switch" role="group" aria-label="Thumb position for square">
         <button type="button" data-side="start" aria-pressed="false">Start</button>
@@ -1604,6 +1611,7 @@ picker.<span class="fn">destroy</span>();              <span class="cm">// diese
           thumbPosition: side,
           onInput: (value, instance) => tintCard(instance.field)
         });
+        group.closest('.card__head').querySelector('.opt-side').textContent = `'${side}'`;
         for (const other of group.querySelectorAll('button')) {
           other.setAttribute('aria-pressed', String(other === btn));
         }
