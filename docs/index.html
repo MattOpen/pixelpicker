@@ -1593,7 +1593,7 @@ picker.<span class="fn">destroy</span>();              <span class="cm">// diese
   // deshalb wird die Instanz neu gebaut statt umgestellt -- genau der Weg,
   // den der Aufsetzcode daneben zeigt.
   for (const group of document.querySelectorAll('.side-switch')) {
-    const field = group.parentElement.querySelector('input');
+    const field = group.closest('.card').querySelector('input');
 
     for (const btn of group.querySelectorAll('button')) {
       btn.addEventListener('click', () => {
@@ -1601,7 +1601,8 @@ picker.<span class="fn">destroy</span>();              <span class="cm">// diese
         PixelPicker.destroy(field);
         PixelPicker.create(field, {
           thumbStyle: field.dataset.ppThumb,
-          thumbPosition: side
+          thumbPosition: side,
+          onInput: (value, instance) => tintCard(instance.field)
         });
         for (const other of group.querySelectorAll('button')) {
           other.setAttribute('aria-pressed', String(other === btn));
