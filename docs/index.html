@@ -1031,6 +1031,12 @@
     <p><code>clearButton: true</code> — empties the field.</p>
     <input type="text" id="demo-clear" value="#f72585">
   </div>
+  <div class="card">
+    <h3>Label per field</h3>
+    <p><code>data-pp-config</code> with <code>labels</code> — the clear button reads “Transparent”.</p>
+    <input type="text" id="demo-clear-label" value="#1a2b3c"
+           data-pp-config='{"clearButton":true,"labels":{"clear":"Transparent"}}'>
+  </div>
 </div>
 
 </div>
@@ -1342,7 +1348,7 @@ picker.<span class="fn">destroy</span>();              <span class="cm">// diese
 <p class="lead"><code>formats</code>, <code>labels</code>, <code>returnFocus</code>, <code>forcePositionFallback</code> and the callbacks have no attribute — they take values that do not fit into one.</p>
 
 <div class="note">
-  <strong>Many options on one field?</strong> Use <code>data-pp-config</code> with a JSON object instead of a long list of attributes: <code>data-pp-config='{"thumbStyle":"circle","alpha":false}'</code>. Individual attributes still take precedence over the JSON.
+  <strong>Many options on one field?</strong> Use <code>data-pp-config</code> with a JSON object instead of a long list of attributes: <code>data-pp-config='{"thumbStyle":"circle","alpha":false}'</code>. Individual attributes still take precedence over the JSON. The JSON can also carry <code>labels</code>, for example a per-field label on the clear button (since 1.1.1): <code>data-pp-config='{"clearButton":true,"labels":{"clear":"Transparent"}}'</code>.
 </div>
 
 <h2>Events</h2>
@@ -1671,6 +1677,7 @@ picker.<span class="fn">destroy</span>();              <span class="cm">// diese
   PixelPicker.create('#demo-pill', { theme: 'pill', thumbStyle: 'circle' });
   PixelPicker.create('#demo-dark', { themeMode: 'dark' });
   PixelPicker.create('#demo-clear', { clearButton: true });
+  PixelPicker.create('#demo-clear-label');
 
   // --- 5 · Lifecycle -------------------------------------------------------
   const logLife = $('log-lifecycle');

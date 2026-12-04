@@ -1,5 +1,5 @@
 /*!
- * pixelpicker v1.1.0 -- https://mattopen.github.io/pixelpicker/
+ * pixelpicker v1.1.1 -- https://mattopen.github.io/pixelpicker/
  * Copyright (c) 2026 pixelquadrat GmbH
  * Copyright (c) 2021 Mohammed Bassit -- derived from Coloris (MIT)
  * Licensed under the MIT License.
@@ -1038,11 +1038,14 @@ function validate(options) {
   return options;
 }
 function resolveOptions(userOptions, field) {
+  const dataOptions = readDataOptions(field);
   const merged = {
     ...DEFAULTS,
     ...userOptions,
-    ...readDataOptions(field),
-    labels: { ...DEFAULTS.labels, ...userOptions.labels || {} }
+    ...dataOptions,
+    // Beschriftungen je Schluessel zusammenfuehren, data-pp-config wie die
+    // uebrigen Feldoptionen vor create()
+    labels: { ...DEFAULTS.labels, ...userOptions.labels || {}, ...dataOptions.labels || {} }
   };
   merged.swatches = [...merged.swatches];
   merged.formats = [...merged.formats];

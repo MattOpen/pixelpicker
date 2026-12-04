@@ -210,7 +210,13 @@ attributes:
        data-pp-config='{"thumbStyle":"circle","alpha":false}'>
 ```
 
-Individual attributes still take precedence over the JSON.
+Individual attributes still take precedence over the JSON. The JSON can also carry `labels`, for
+example a per-field label on the clear button (since 1.1.1):
+
+```html
+<input type="text" data-pixelpicker
+       data-pp-config='{"clearButton":true,"labels":{"clear":"Transparent"}}'>
+```
 
 ## Events
 
@@ -309,7 +315,8 @@ create('.color-input', {
 });
 ```
 
-Unlisted keys keep their English default. See `Labels` in
+Unlisted keys keep their English default. Labels in a field's `data-pp-config` are merged on
+top of these, key by key. See `Labels` in
 [`src/pixelpicker.d.ts`](src/pixelpicker.d.ts) for the full set.
 
 ## Browser support

@@ -236,11 +236,14 @@ function validate(options) {
  * @param {HTMLElement} field Das Feld, dessen data-Attribute gelesen werden.
  */
 export function resolveOptions(userOptions, field) {
+  const dataOptions = readDataOptions(field);
   const merged = {
     ...DEFAULTS,
     ...userOptions,
-    ...readDataOptions(field),
-    labels: { ...DEFAULTS.labels, ...(userOptions.labels || {}) }
+    ...dataOptions,
+    // Beschriftungen je Schluessel zusammenfuehren, data-pp-config wie die
+    // uebrigen Feldoptionen vor create()
+    labels: { ...DEFAULTS.labels, ...(userOptions.labels || {}), ...(dataOptions.labels || {}) }
   };
 
   // Ein eigenes Array je Instanz: sonst teilen sich alle Instanzen dasselbe.
