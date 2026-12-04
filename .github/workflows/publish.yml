@@ -1,0 +1,66 @@
+name: Publish to npm
+
+# Triggered by a version tag, not by every push: an npm version can only ever be
+# published once, so the tag is the deliberate "release this" signal.
+#
+# Auth is npm Trusted Publishing (OIDC) — no token stored anywhere. This only
+# stages the release; a maintainer approves it separately on npmjs.com.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write        # required for Trusted Publishing (OIDC)
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+
+      # Trusted Publishing requires npm 11.5.1+; the bundled version is older.
+      - name: Update npm
+        run: npm install -g npm@latest
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      # The tag must match the version in package.json, otherwise the wrong
+      # version would be published under this tag.
+      - name: Verify tag matches package.json
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          PKG=$(node -p "require('./package.json').version")
+          if [ "$TAG" != "$PKG" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package.json version $PKG"
+            exit 1
+          fi
+          echo "Publishing version $PKG"
+
+      # The build writes the version banner into the bundles.
+      - name: Verify version banner
+        run: |
+          PKG=$(node -p "require('./package.json').version")
+          grep -q "v$PKG" dist/pixelpicker.js || { echo "dist/pixelpicker.js does not carry the v$PKG banner"; exit 1; }
+
+      # Uploads the version without making it public.
+      - name: Stage publish
+        run: npm stage publish
+
+      - name: Next step
+        run: |
+          PKG=$(node -p "require('./package.json').version")
+          echo "pixelpicker@$PKG is staged, not yet public." >> $GITHUB_STEP_SUMMARY
+          echo "Approve it to release: https://www.npmjs.com/package/pixelpicker" >> $GITHUB_STEP_SUMMARY
